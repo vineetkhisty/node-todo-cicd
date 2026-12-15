@@ -1,0 +1,27 @@
+name: frontend
+
+on: 
+  push
+
+jobs:
+
+  code:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: cloning the code
+        uses: actions/checkout@v6
+    
+      - name: installing node jobs
+        uses: actions/setup-node@v7
+        with:
+           node-version: '>=10.15.0'
+      
+      - name: install dependencies
+        run: npm ci
+
+      - name: Create Production Build
+        run : echo "Building the code"
+
+  
+
